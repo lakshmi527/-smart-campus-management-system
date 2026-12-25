@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/* Enable class-based dark mode in Tailwind CSS v4 (`.dark` on <html>) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Smart Campus Utility Hub — SaaS Design System Tokens
+ * Primary Purple: #6D4AFF | Secondary Purple: #8B5CF6
+ * Background: #F6F7FC | Cards: #FFFFFF | Soft Lavender: #EDE9FE
+ * Dark Text: #172033 | Secondary Text: #64748B
+ */
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+
+  /* Brand purple scale centered on #6D4AFF */
+  --color-brand-50: #f5f3ff;
+  --color-brand-100: #ede9fe;
+  --color-brand-200: #ddd6fe;
+  --color-brand-300: #c4b5fd;
+  --color-brand-400: #a78bfa;
+  --color-brand-500: #8b5cf6;
+  --color-brand-600: #6d4aff;
+  --color-brand-700: #5b38e6;
+  --color-brand-800: #4828c2;
+  --color-brand-900: #351b93;
+
+  --color-lavender-50: #f8f7fd;
+  --color-lavender-100: #ede9fe;
+  --color-lavender-200: #e2dcfb;
+
+  /* Semantic tokens */
+  --color-canvas: var(--scuh-canvas);
+  --color-surface: var(--scuh-surface);
+  --color-surface-subtle: var(--scuh-surface-subtle);
+  --color-line: var(--scuh-line);
+  --color-ink: var(--scuh-ink);
+  --color-ink-muted: var(--scuh-ink-muted);
+
+  --shadow-card: 0 1px 2px rgba(23, 32, 51, 0.04), 0 8px 24px -10px rgba(109, 74, 255, 0.09);
+  --shadow-card-hover: 0 4px 12px rgba(23, 32, 51, 0.06), 0 14px 30px -12px rgba(109, 74, 255, 0.16);
+}
+
+:root {
+  --scuh-canvas: #f6f7fc;
+  --scuh-surface: #ffffff;
+  --scuh-surface-subtle: #f1effa;
+  --scuh-line: #e4e2f0;
+  --scuh-ink: #172033;
+  --scuh-ink-muted: #64748b;
+  color-scheme: light;
+}
+
+.dark {
+  --scuh-canvas: #0f0d1c;
+  --scuh-surface: #171429;
+  --scuh-surface-subtle: #211d38;
+  --scuh-line: #312b50;
+  --scuh-ink: #f1effb;
+  --scuh-ink-muted: #a19bb8;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--scuh-canvas);
+    color: var(--scuh-ink);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--scuh-canvas);
+    color: var(--scuh-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition:
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Print styling for Timetable & Reports PDF export via browser Print dialog */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body,
+  html {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-container {
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  table {
+    page-break-inside: auto;
+    border-collapse: collapse;
+    width: 100%;
+  }
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+}
